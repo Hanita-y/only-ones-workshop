@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרופיל ישן, סיפור חדש</title>
+<meta name="claude:search" content="דף ליווי בעברית לסדנת לינקדאין לנשות HR. ארבעה פרומפטים לפי הסדר (אבחון, כותרת, About, פוסט ראשון), כל אחד עם כפתור העתקה וסימון סיום, ועוד שלוש שאלות בדיקה ל-ChatGPT וצעדים להמשך השבוע. דף כרטיסים בהיר מימין לשמאל, מתאים לנייד. Workshop prompt sheet, LinkedIn profile prompts.">
+<meta name="robots" content="noindex">
+<style>
+/* layout: one reading column, numbered step cards in workshop order, sticky progress strip */
+:root{
+  --paper:#ECE9E7; --card:#F6F4F1; --ink:#201E4B; --accent:#712EAC; --lime:#C5E6A2; --line:#D9D4CF;
+  --display:'Discovery Fs Medium',Arial,sans-serif; --body:'Discovery Fs Light',Arial,sans-serif; --num:'Aeonik Bold',Arial,sans-serif;
+  color-scheme:light;
+}
+@font-face{font-family:'Discovery Fs Medium';src:url('discovery-medium.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Discovery Fs Light';src:url('discovery-light.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Aeonik Bold';src:url('aeonik-bold.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);padding:28px 16px 56px}
+main{max-width:720px;margin:auto;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.15}
+h2{font-size:26px;line-height:1.25}
+h3{font-size:22px}
+.eyebrow{font-family:var(--display);color:var(--accent);font-size:16px}
+header{display:grid;gap:10px}
+section{display:grid;gap:16px}
+.prep{list-style:none;padding:0;display:grid;gap:10px}
+.prep li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:var(--card);border-radius:16px;padding:16px 18px}
+.prep .num{grid-row:span 2}
+.prep b{font-family:var(--display);font-weight:400;font-size:20px}
+.num{font-family:var(--num);color:var(--accent);font-size:30px;line-height:1.1}
+.progress{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--lime);border-radius:100px;padding:10px 20px;display:flex;gap:14px;align-items:center;font-family:var(--display);font-size:16px}
+.bar{flex:1;height:6px;border-radius:6px;background:rgba(197,230,162,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.step{background:var(--card);border-radius:20px;padding:22px;display:grid;gap:14px;border:2px solid transparent}
+.step.is-done{border-color:var(--lime)}
+.step-head{display:flex;gap:12px;align-items:baseline}
+.mins{margin-inline-start:auto;font-size:15px;border:1px solid var(--line);border-radius:100px;padding:2px 12px;white-space:nowrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--paper);border-radius:12px;padding:16px}
+.note{color:var(--accent)}
+.note b{font-family:var(--display);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+button.copy{min-height:48px;padding:8px 28px;border:0;border-radius:100px;background:var(--ink);color:var(--lime);font:inherit;font-family:var(--display);cursor:pointer}
+button.copy.small{min-height:44px;padding:6px 22px;justify-self:start}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.done{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--accent)}
+.bonus{list-style:none;padding:0;display:grid;gap:12px}
+.bonus li{background:var(--card);border-radius:16px;padding:16px;display:grid;gap:10px}
+.week{background:var(--ink);color:var(--paper);border-radius:20px;padding:24px}
+.week .eyebrow{color:var(--lime)}
+.week ol{list-style:none;padding:0;display:grid;gap:8px;font-family:var(--display);font-size:20px}
+.week li::before{content:"← ";color:var(--lime)}
+.course{background:var(--card);border-radius:20px;padding:24px}
+.course a{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:8px 28px;border-radius:100px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--display);direction:ltr}
+
+h4{font-family:var(--display);font-weight:400;font-size:19px;color:var(--accent)}
+.fine{font-size:15px;opacity:.8}
+.ex{display:grid;gap:8px}.ex div{background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 14px}.ex small{display:block;color:var(--lime);font-family:var(--display)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;text-align:right;font:inherit;color:inherit;cursor:pointer;min-height:48px}
+.opt b{display:block;font-family:var(--display);font-weight:400;font-size:18px}.opt span{font-size:15px;opacity:.8}
+.opt[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+#formSec,#outSec,.fields{display:grid;gap:12px}
+#formSec[hidden],#outSec[hidden]{display:none}
+.fld{display:grid;gap:4px;font-size:15px;font-family:var(--display)}
+.lab input:not([type=checkbox]),.lab textarea{font:17px/1.4 var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;direction:rtl}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:46px;border-radius:100px;font:inherit;font-family:var(--display);cursor:pointer;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre.scroll{max-height:280px;overflow:auto;font-size:16px}
+button.copy[disabled]{opacity:.45;cursor:not-allowed}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);width:0}
+.phone{background:var(--paper);border-radius:14px;padding:12px}.phone .cut{font-family:var(--display)}.phone .rest{opacity:.5;text-decoration:line-through}
+ul.flags{margin:0;padding-inline-start:20px;display:grid;gap:4px}.ok{color:#2f6b2a}.bad{color:#8a2c2c}
+.gh{background:var(--card);border-radius:20px;padding:24px}
+.gh a{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:8px 28px;border-radius:100px;background:var(--ink);color:var(--lime);text-decoration:none;font-family:var(--display);direction:ltr;overflow-wrap:anywhere}
+
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);border-radius:28px;padding:36px 28px 32px;gap:16px}
+.hero>*{position:relative;z-index:1}
+.hero .too{height:26px;width:auto;justify-self:start}
+.hero h1{font-size:clamp(34px,8vw,54px)}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .lead{font-size:19px;max-width:30em}
+.hero .by{font-size:15px;opacity:.7}
+.hero .rx{position:absolute;z-index:0;opacity:.22;object-fit:contain;animation:float 7s ease-in-out infinite}
+.rx1{width:92px;left:6%;top:10%;--r:-14deg}.rx2{width:58px;left:34%;top:4%;--r:10deg;animation-delay:-2s}.rx3{width:74px;left:3%;bottom:8%;--r:8deg;animation-delay:-4s}
+.rx4{width:60px;left:44%;bottom:5%;--r:-10deg;animation-delay:-1s}.rx5{width:44px;left:22%;top:46%;--r:12deg;animation-delay:-3s}.rx6{width:56px;left:62%;bottom:-6px;--r:-6deg;animation-delay:-5s}
+@keyframes float{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-10px)}}
+.prep li>.ai{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ai a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:100px;background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--display);border:1.5px solid var(--line)}
+.ai svg{width:22px;height:22px}
+.done img{width:30px;height:30px;object-fit:contain;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.step.is-done .done img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.hero .rx{animation:none;transform:rotate(var(--r))}.done img{transition:none}}
+footer{font-size:16px;opacity:.75}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<img class="rx rx1" src="r1.png" alt=""><img class="rx rx2" src="r2.png" alt=""><img class="rx rx3" src="r3.png" alt=""><img class="rx rx4" src="r4.png" alt=""><img class="rx rx5" src="r5.png" alt=""><img class="rx rx6" src="r6.png" alt="">
+<img class="too" src="too-logo.png" alt="THE ONLY ONES">
+<h1>נכנסת עם פרופיל ישן,<br><em>יוצאת עם סיפור חדש</em></h1>
+<p class="lead">ארבעה צעדים ב-20 דקות: אבחון ← כותרת ← About ← פוסט ראשון. כל פרומפט מעתיקים מכאן ומדביקים באותה שיחה.</p>
+<p class="by">לבנות אוטוריטה במדבר התוכן של לינקדאין · חניתה יודובסקי, OctaLoom</p>
+</header>
+
+<section aria-labelledby="prep-h">
+<h2 id="prep-h">שלושה דברים לפני הפרומפט הראשון</h2>
+<ol class="prep">
+<li><span class="num">1</span><b>שיחה חדשה</b><span>ב-Claude או ב-ChatGPT. נשארים באותה שיחה עד הסוף, כי כל פרומפט נשען על הקודם.</span><span class="ai"><a href="https://claude.ai/new"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</a><a href="https://chatgpt.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>ChatGPT</a></span></li>
+<li><span class="num">2</span><b>הטקסט מהפרופיל</b><span>להעתיק כותרת, About ותפקידים, או להוריד Save to PDF מהפרופיל. בנייד מספיק להעתיק כותרת ו-About.</span></li>
+<li><span class="num">3</span><b>בלי מידע פנימי</b><span>שמות עובדים, מועמדים, שכר ונתוני חברה נשארים בחוץ.</span></li>
+</ol>
+<p>אין לך עדיין פרופיל מלא? אפשר לספר לצ׳אט בשלוש שורות מה את עושה, ולהמשיך משם.</p>
+</section>
+
+<section aria-labelledby="steps-h">
+<h2 id="steps-h">ארבעה צעדים, לפי הסדר</h2>
+<div class="progress" role="status"><span id="count">0 מתוך 4</span><span class="bar"><i id="bar"></i></span></div>
+<article class="step" id="step-1">
+<div class="step-head"><span class="num">1</span><h3>אבחון</h3><span class="mins">4 דקות</span></div>
+<pre id="prompt-1">זה הטקסט של פרופיל הלינקדאין שלי: [להדביק כאן]
+תקרא אותו שלוש פעמים: כמועמדת שקיבלה ממני הודעה, כמנכ&quot;ל שמחפש אשת HR להנהלה, וכמארגנת כנס שמחפשת מרצה. לכל קורא תכתוב מה מבינים עליי ב-10 שניות ומה חסר.
+בסוף תבחר את המשפט הכי כללי בפרופיל, כזה שמתאים לכל אשת HR. אל תשבח ואל תשכתב עדיין. מה שלא כתוב בטקסט, תגיד שהוא חסר.</pre>
+<p class="note"><b>לפני שממשיכים:</b> איזה קורא הכי חשוב לך? עליו עובדים מכאן.</p>
+<div class="row"><button type="button" class="copy" data-for="prompt-1">העתקת הפרומפט</button>
+<label class="done"><input type="checkbox" id="done-1"><span>סיימתי</span><img src="r5.png" alt=""></label></div>
+</article>
+<article class="step lab" id="step-2">
+<div class="step-head"><span class="num">2</span><h3>כותרת</h3><span class="mins">5 דקות</span></div>
+<p>הכותרת מופיעה מתחת לשם שלך, בפרופיל וליד כל תגובה שלך. בטלפון רואים רק את 45 עד 50 התווים הראשונים, ולכן שם צריכים להופיע התפקיד והערך שלך.</p>
+<div class="ex">
+<div><small>לפני</small>מנהלת משאבי אנוש ב[חברה]</div>
+<div><small>כותרת טובה, באנגלית</small>HR consultant who sides with the business, not the process. 50+ companies.</div>
+<div><small>כותרת טובה, בעברית</small>יועצת מיסוי לעצמאים שמדברת בגובה העיניים. בלי ז'רגון, בלי הפתעות בסוף השנה. 200+ עצמאים.</div>
+</div>
+<p class="fine">מה משותף לשתיהן: רואים מיד מה היא עושה ולמי, יש עמדה, ויש מספר. הדוגמאות מהקורס של OctaLoom, ואינן הכותרת של אף אחת כאן.</p>
+<h4>א. באיזו שפה הכותרת?</h4>
+<div class="seg" role="group" aria-label="שפת הכותרת"><button type="button" class="ghost" data-lang="עברית" aria-pressed="true">עברית</button><button type="button" class="ghost" data-lang="אנגלית" aria-pressed="false">English</button></div>
+<p class="fine">קהל ישראלי? עברית לגמרי בסדר. מכוונת גם לחו״ל? הכותרת באנגלית, והתוכן יכול להישאר בעברית.</p>
+<h4>ב. איזו כותרת מתאימה לך?</h4>
+<div class="pick" id="pick"></div>
+<div id="formSec" hidden>
+<h4>ג. חומר גלם, במילים שלך</h4>
+<p class="fine">ממלאים מה שיודעים. מה שנשאר ריק, הצ׳אט ישלים ממה שהוא כבר יודע עלייך ויוודא איתך שזה נכון.</p>
+<div id="fields" class="fields"></div>
+</div>
+<div id="outSec" hidden>
+<h4>ד. הפרומפט שלך, מוכן להעתקה</h4>
+<p>מדביקים באותה שיחה, ומקבלים חמש גרסאות.</p>
+<pre id="prompt-2" class="scroll"></pre>
+</div>
+<p class="note"><b>לפני שממשיכים:</b> להקריא בקול. אם לא היית אומרת את זה בשיחה, לבקש עוד גרסה.</p>
+<div class="row"><button type="button" class="copy" data-for="prompt-2" id="copy-2" disabled>העתקת הפרומפט</button>
+<label class="done"><input type="checkbox" id="done-2"><span>סיימתי</span><img src="r1.png" alt=""></label></div>
+<h4>ה. בודקות את מה שחזר</h4>
+<label class="fld" for="test">מדביקים כאן כותרת אחת
+<textarea id="test" rows="3" placeholder="מנהלת משאבי אנוש ב... | ..."></textarea></label>
+<div class="meter" aria-hidden="true"><i id="mbar"></i></div>
+<p id="tcount" class="fine">0 מתוך 220 תווים</p>
+<div class="phone"><p class="fine">ככה זה נראה בטלפון, מתחת לשם שלך:</p><p id="phone"><span class="cut"></span><span class="rest"></span></p></div>
+<ul class="flags" id="flags"></ul>
+<p class="fine">שום דבר לא נשלח ולא נשמר, הכול נשאר במכשיר שלך.</p>
+</article>
+<article class="step" id="step-3">
+<div class="step-head"><span class="num">3</span><h3>About</h3><span class="mins">4 דקות</span></div>
+<pre id="prompt-3">תכתוב לי About ללינקדאין, בגוף ראשון ובלשון נקבה, עד 150 מילים, לפי הפרופיל ולפי מה שעניתי.
+שתי השורות הראשונות הן מה שרואים לפני ה"עוד", והתפקיד שלהן לגרום ללחוץ: לעורר סקרנות, או לגעת בכאב שאני פותרת. קודם תציע לי 3 פתיחות שונות ותחכה שאבחר.
+אחרי הפתיחה: למי אני עוזרת ובמה, סיפור קצר אחד עם פרט אמיתי, תחומי המומחיות שלי במילים שמחפשים בלינקדאין וב-ChatGPT, ואיך פונים אליי.
+איפה שחסר פרט תשאיר [להשלים]. אל תמציא מספרים, תארים או תוצאות.</pre>
+<p class="note"><b>לפני שממשיכים:</b> להשלים ביד כל [להשלים], ולמחוק מילה אחת שלא שלך.</p>
+<div class="row"><button type="button" class="copy" data-for="prompt-3">העתקת הפרומפט</button>
+<label class="done"><input type="checkbox" id="done-3"><span>סיימתי</span><img src="r2.png" alt=""></label></div>
+</article>
+<article class="step" id="step-4">
+<div class="step-head"><span class="num">4</span><h3>פוסט ראשון</h3><span class="mins">5 דקות</span></div>
+<pre id="prompt-4" class="scroll">תראיין אותי לפוסט הראשון שלי בלינקדאין, ואל תכתוב כלום לפני שעניתי.
+שלב 1. תציע 3 רעיונות ממה שסיפרתי בשיחה הזאת, אחד מכל סוג: שובר מוסכמות (עמדה שלי שהולכת נגד מה שמקובל), מדריך מקצועי (שיטה של 3 צעדים שאני עובדת לפיה), להראות את העבודה (משהו שעשיתי, כולל מה שלא עבד). לכל רעיון שורה אחת. תחכה שאבחר.
+שלב 2. תשאל אותי 3 שאלות, אחת בכל פעם: מה האמת הלא נוחה או הדבר שמפתיע פה, מה היו הצעדים בפועל, ומה זה עלה לי (זמן, כסף או אי נעימות). אם תשובה שלי כללית, תבקש דוגמה אחת מהחודש האחרון.
+שלב 3. תכתוב טיוטה אחת, 120 עד 180 מילים, במילים שלי מהתשובות:
+- שורה ראשונה עד 12 מילים, עם פרט ספציפי או עמדה. שורה שנייה שגורמת ללחוץ על "עוד", בלי לסכם את הפוסט.
+- משפט בשורה, שורה ריקה כל שורה או שתיים, ואורך שורות משתנה. אף פעם שלוש שורות קצרות ברצף.
+- בסוף שאלה אחת שאפשר לענות עליה מניסיון. בלי קישורים בגוף הפוסט.
+- בלי מקף ארוך, בלי "זה לא X אלא Y", בלי פתיחה בשלילה, בלי שלשות של תארים, ובלי "בעולם של היום", "חשוב לציין", "בסופו של דבר".
+- בגוף ראשון ובלשון נקבה, מספרים בספרות.
+- רק עובדות שסיפרתי. מספר או תוצאה שלא נתתי, תכתוב [להשלים]. בלי פרטים שאפשר לזהות מהם עובד, מועמד או חברה.
+מתחת לטיוטה תרשום איזה משפט הכי פחות נשמע כמוני, ומה אני צריכה לבדוק לפני פרסום.</pre>
+<p class="note"><b>לפני שממשיכים:</b> להחליף את השורה הראשונה במשפט משלך לפני שמפרסמים.</p>
+<div class="row"><button type="button" class="copy" data-for="prompt-4">העתקת הפרומפט</button>
+<label class="done"><input type="checkbox" id="done-4"><span>סיימתי</span><img src="r3.png" alt=""></label></div>
+</article>
+
+</section>
+
+<section aria-labelledby="bonus-h">
+<h2 id="bonus-h">בונוס: מה ChatGPT עונה עליך</h2>
+<p>בשיחה חדשה, עם חיפוש באינטרנט. את הסוגריים מחליפים בפרטים שלך.</p>
+<ol class="bonus">
+<li><pre id="bonus-1">מי זו [שם מלא], [תפקיד], ובמה ההתמחות שלה? עם מקורות.</pre><button type="button" class="copy small" data-for="bonus-1">העתקה</button></li>
+<li><pre id="bonus-2">מי המומחים והמומחיות בישראל ל[תחום]? על סמך מה?</pre><button type="button" class="copy small" data-for="bonus-2">העתקה</button></li>
+<li><pre id="bonus-3">איזה מידע חסר כדי לכלול את [שם] ברשימה?</pre><button type="button" class="copy small" data-for="bonus-3">העתקה</button></li>
+
+</ol>
+</section>
+
+<section class="week" aria-labelledby="week-h">
+<p class="eyebrow">להמשך השבוע</p>
+<h2 id="week-h">שלושה צעדים, חצי שעה</h2>
+<ol>
+<li>מעדכנים כותרת ו-About</li>
+<li>מפרסמים את הטיוטה</li>
+<li>שואלים את ChatGPT מה חסר לו עלייך</li>
+</ol>
+<p>ואותה בדיקה על המנכ"ל שלך שווה להביא לישיבת ההנהלה.</p>
+</section>
+
+<section class="gh" aria-labelledby="gh-h">
+<h2 id="gh-h">הסקילים שלי ללינקדאין</h2>
+<p>הסקילים שאני עובדת איתם ב-Claude פתוחים ב-GitHub, ואתן מוזמנות להתנסות בהם.</p>
+<a href="https://github.com/octaloom-bit/linkedin-skills">github.com/octaloom-bit/linkedin-skills</a>
+</section>
+
+<section class="course" aria-labelledby="course-h">
+<h2 id="course-h">בואי נתחבר בלינקדאין</h2>
+<p>וכשהפוסט הראשון שלך עולה, תתייגי אותי, אשמח לראות.</p>
+<a href="https://www.linkedin.com/in/hanita-yudovski">linkedin.com/in/hanita-yudovski</a>
+</section>
+
+<footer>חניתה יודובסקי · OctaLoom</footer>
+</main>
+<script>
+(function(){
+  var KEY='hr-workshop-done';
+  var boxes=[].slice.call(document.querySelectorAll('.done input'));
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function paint(){
+    var n=0;
+    boxes.forEach(function(b){b.closest('.step').classList.toggle('is-done',b.checked);if(b.checked)n++});
+    document.getElementById('count').textContent=n+' מתוך '+boxes.length;
+    document.getElementById('bar').style.width=(n/boxes.length*100)+'%';
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.id];
+    b.addEventListener('change',function(){
+      saved[b.id]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      paint();
+    });
+  });
+  paint();
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    var label=btn.textContent;
+    btn.addEventListener('click',function(){
+      var text=document.getElementById(btn.dataset.for).textContent;
+      function ok(){btn.textContent='הועתק';setTimeout(function(){btn.textContent=label},1500)}
+      function fallback(){
+        try{
+          var a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');
+          a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+          var done=document.execCommand('copy');a.remove();
+          if(done){ok();return}
+        }catch(e){}
+        btn.textContent='לסמן את הטקסט ולהעתיק ידנית';setTimeout(function(){btn.textContent=label},3000);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback)}else{fallback()}
+    });
+  });
+})();
+
+(function(){
+const F={
+ position:{name:'מיצוב',sub:'יש לך זווית שמבדילה אותך',ex:'יועצת מיסוי לעצמאים שמדברת בגובה העיניים. בלי ז\'רגון, בלי הפתעות בסוף השנה. 200+ עצמאים.',
+  fields:[['role','מה את עושה, במילים פשוטות','למשל: מובילה משאבי אנוש בחברה של 400 עובדים'],['angle','מה את רואה אחרת מאחרים בתחום','למשל: שלא כל משרה צריכה חמישה ראיונות'],['audience','למי זה חשוב','למשל: מנהלים, מועמדות, הנהלה'],['proof','הוכחה אחת שאי אפשר להמציא','למשל: 12 שנה ב-HR, תוכנית שהובלתי']]},
+ impact:{name:'ההשפעה',sub:'יש תוצאה ברורה שקורית בזכותך',ex:'בונה חנויות Shopify שמוכרות. עיצוב נקי, צ\'קאאוט שלא נוטשים. 80+ מותגים.',
+  fields:[['role','מה את עושה, במילים פשוטות','למשל: שותפה עסקית של חטיבת הפיתוח'],['result','מה משתנה בזכותך','למשל: משרות שנסגרות בחודש במקום בשלושה'],['audience','אצל מי זה משתנה','למשל: מנהלים, צוותים, מועמדים'],['proof','היקף או הוכחה','למשל: 40 מנהלים בליווי, שלושה סבבי גיוס השנה']]},
+ objection:{name:'ניטרול ההתנגדות',sub:'יש דעה קדומה על התחום שלך',ex:'HR consultant who sides with the business, not the process. 50+ companies.',
+  fields:[['role','מה את עושה, במילים פשוטות','למשל: מנהלת גיוס והדרכה'],['objection','מה חושבים על התחום שלך ולא נכון','למשל: ש-HR זה ימי כיף ותלושי שכר'],['answer','מה את מראה במקום','למשל: שגיוס טוב חוסך לחברה כסף'],['proof','הוכחה אחת','למשל: 15 שנה בתחום, 600 עובדים']]}
+};
+let cur=null,lang='עברית',vals={};
+const $=id=>document.getElementById(id),pick=$('pick');
+for(const[k,f]of Object.entries(F)){const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.k=k;b.setAttribute('aria-pressed','false');b.innerHTML='<b>'+f.name+'</b><span>'+f.sub+'</span>';pick.appendChild(b)}
+function choose(k){cur=k;pick.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));renderFields()}
+pick.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(b.dataset.k)});
+function renderFields(){const f=F[cur];$('fields').innerHTML=f.fields.map(([id,l,ph])=>'<label class="fld" for="f-'+id+'">'+l+'<input id="f-'+id+'" placeholder="'+ph+'" autocomplete="off"></label>').join('');
+ $('formSec').hidden=false;$('outSec').hidden=false;$('copy-2').disabled=false;
+ $('fields').querySelectorAll('input').forEach(i=>{i.value=vals[i.id]||'';i.addEventListener('input',()=>{vals[i.id]=i.value;build()})});build()}
+function setLang(l){lang=l;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));build()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+function build(){if(!cur)return;const f=F[cur];const d=f.fields.map(([id,l])=>'- '+l+': '+(($('f-'+id).value||'').trim()||'(לא מילאתי, להשלים ממה שידוע עליי)')).join('\n');
+const L=lang==='אנגלית'?'- כתבי באנגלית טבעית.':'- עברית ישראלית טבעית, כמו שכותבים בלינקדאין, ולא תרגום מאנגלית.\n- בלי מקף ארוך. להפרדה משתמשים בפסיק או בנקודה.\n- בלי המבנה "זה לא X, אלא Y". כותבים ישר את מה שכן.\n- מונחים באנגלית מותרים כשככה מדברים בתחום (AI, HR, B2B).';
+$('prompt-2').textContent=`עכשיו נכתוב כותרת (Headline) לפרופיל הלינקדאין שלי. אני אשת HR. כתבי לי כותרת אחת מצוינת, בחמש גרסאות שונות באמת זו מזו.
+
+הנוסחה: ${f.name}. דוגמה לאיכות ולטון שאני מחפשת (לא לתוכן):
+"${f.ex}"
+
+החומר שלי:
+${d}
+
+שפת הכותרת: ${lang}
+
+כללים:
+- 45 עד 50 התווים הראשונים הכי חשובים, כי רק הם נראים בטלפון, בחיפוש ובתגובות. שם יופיעו מה אני עושה והפאנץ'.
+- עד 220 תווים בסך הכול. מה שלא מוסיף ערך, לא נכנס.
+- המבנה: התפקיד ושם החברה | הערך שאני מביאה | הוכחה (שנים, היקף, תוצאה). מפרידים בקו אנכי |.
+- התפקיד לבד לא מספיק: מיד אחריו בא מה שמצדיק אותי.
+- רק עובדות שאישרתי. אל תמציאי מספרים או תוצאות.
+- בלי באזוורדס: מובילה שינוי, חדשנות, האנשים במרכז, passionate, results-driven, game-changer, empower.
+- בלי "אני עוזרת ל-X לעשות Y".
+${L}
+- גרסה אחת ישירה, אחת עם ניגוד, אחת שפותחת במספר או בהוכחה, אחת עם אמירה שאפשר להתווכח איתה, ואחת קצרה במיוחד.
+
+לפני שאת כותבת: מה שלא מילאתי, תשלימי בעצמך מהפרופיל שהדבקתי וממה שאת כבר יודעת עליי. תראי לי את ההשלמות, שורה לכל אחת, ותוודאי איתי שהן נכונות. רק אחרי שאאשר או אתקן, כתבי את חמש הגרסאות, ובסוף שורה אחת על הגרסה הכי חזקה ולמה.`;save()}
+const BUZZ=['חדשנות','חדשנית','מובילה שינוי','מובילת שינוי','פורצת דרך','מצוינות','האנשים במרכז','נלהבת','passionate','results-driven','game-changer','game changer','empower','thought leader','visionary','ninja','guru','leverage','unlock'];
+function check(){const t=$('test').value.trim(),n=[...t].length;$('tcount').textContent=n+' מתוך 220 תווים';$('mbar').style.width=Math.min(100,n/220*100)+'%';
+$('phone').querySelector('.cut').textContent=[...t].slice(0,50).join('');$('phone').querySelector('.rest').textContent=[...t].slice(50).join('');
+const fl=[];if(!t){$('flags').innerHTML='';return}
+fl.push(n<=220?['ok','האורך בסדר']:['bad','ארוך מ-220 תווים, לינקדאין יחתוך']);
+const dash=/[\u2014\u2013]/.test(t);if(dash)fl.push(['bad','יש מקף ארוך. עדיף פסיק או נקודה']);
+if(/לא [^.,]{1,40}(,)? אלא/.test(t))fl.push(['bad','יש "לא X אלא Y". כדאי לכתוב ישר את מה שכן']);
+const hit=BUZZ.filter(w=>t.toLowerCase().includes(w.toLowerCase()));if(hit.length)fl.push(['bad','באזוורד: '+hit.join(', ')]);
+if(!/[|·]/.test(t))fl.push(['bad','אין קו מפריד |. כדאי: תפקיד וחברה | הערך שלך | הוכחה']);else if(t.split(/[|·]/).length<3)fl.push(['bad','חסר חלק: אחרי התפקיד והערך שלך, הוכחה (שנים, היקף או תוצאה)']);
+if(!hit.length&&!dash&&n<=220)fl.push(['ok','בלי באזוורדס ובלי מקף ארוך']);
+$('flags').innerHTML=fl.map(([c,m])=>'<li class="'+c+'">'+m+'</li>').join('')}
+$('test').addEventListener('input',()=>{check();save()});
+function state(){return{cur,lang,vals,test:$('test').value}}
+function save(){try{window.claude&&claude.hot&&claude.hot.snapshot&&claude.hot.snapshot(state)}catch(e){}}
+function start(d){d=d||{};vals=d.vals||{};if(d.test){$('test').value=d.test;check()}if(d.lang)lang=d.lang;if(d.cur&&F[d.cur])choose(d.cur);if(d.lang)setLang(d.lang)}
+if(window.claude&&claude.hot&&claude.hot.ready)claude.hot.ready(start);else start((window.claude&&claude.hot&&claude.hot.data)||{});
+})();
+</script>
+</body>
+</html>
